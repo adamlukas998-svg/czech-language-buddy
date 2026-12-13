@@ -19,6 +19,13 @@ export const Route = createFileRoute("/")({
 // ===== Nastavení – sem doplníme fotky a texty =====
 const MY_NAME = "Ona";
 const MY_PHOTO = ""; // sem přijde tvoje fotka
+const HIS_PHOTO = ""; // sem přijde jeho fotka
+const THANKS = [
+  "Než se tě na něco zeptám, chci ti poděkovat.",
+  "Děkuju, že mě umíš rozesmát, i když mám blbý den. Že mě posloucháš, že jsi trpělivý a že se s tebou cítím jako doma.",
+  "Každá chvíle s tebou je moje nejoblíbenější. 💕",
+  "A tak jsem ti napsala dopis…",
+];
 const ABOUT_ME = [
   "Miluju dlouhé procházky, dobré jídlo a smát se, až mě bolí břicho.",
   "Ráno bez kafe nefunguju, večer bez tebe taky ne. 🙈",
@@ -27,13 +34,13 @@ const ABOUT_ME = [
 
 type Profile = { name: string; age: number; bio: string; photo: string; emoji: string; me?: boolean };
 const PROFILES: Profile[] = [
-  { name: "Kryštof", age: 27, bio: "Posilovna 6× týdně. Proteinový shake je moje láska.", photo: "", emoji: "💪" },
-  { name: "Matyáš", age: 31, bio: "Sbírám kryptoměny a sny. Hlavně sny.", photo: "", emoji: "🪙" },
-  { name: "Dominik", age: 24, bio: "Hraju na kytaru Wonderwall. Jenom Wonderwall.", photo: "", emoji: "🎸" },
+  { name: "Kryštof", age: 21, bio: "Posilovna 6× týdně. Proteinový shake je moje láska.", photo: "", emoji: "💪" },
+  { name: "Matyáš", age: 20, bio: "Sbírám kryptoměny a sny. Hlavně sny.", photo: "", emoji: "🪙" },
+  { name: "Dominik", age: 22, bio: "Hraju na kytaru Wonderwall. Jenom Wonderwall.", photo: "", emoji: "🎸" },
   { name: MY_NAME, age: 0, bio: "Psst… tohle je ta pravá. 😉", photo: MY_PHOTO, emoji: "💖", me: true },
 ];
 
-type Step = "intro" | "swipe" | "match" | "about" | "question" | "sure" | "yes";
+type Step = "intro" | "swipe" | "match" | "about" | "thanks" | "letter" | "question" | "sure" | "yes";
 
 function Index() {
   const [step, setStep] = useState<Step>("intro");
@@ -50,6 +57,11 @@ function Index() {
       }
       setStep("match");
       return true;
+    }
+    if (dir === "right") {
+      const lines = ["Opravdu? 🤨 Tohle není ten pravý profil…", "Ehm… zkus to znovu 😤", "Tenhle ne! Hledej dál 😏"];
+      setHint(lines[idx % lines.length]!);
+      return false;
     }
     setHint("");
     setIdx((i) => i + 1);
@@ -94,7 +106,11 @@ function Index() {
       {step === "match" && (
         <Center>
           <h1 className="animate-pop font-display text-5xl italic text-primary">It's a Match!</h1>
-          <Avatar profile={PROFILES[PROFILES.length - 1]!} className="animate-pop h-40 w-40 rounded-full" />
+          <div className="animate-pop flex items-center">
+            <Avatar profile={{ name: "Ty", age: 0, bio: "", photo: HIS_PHOTO, emoji: "😎" }} className="h-32 w-32 -rotate-6 rounded-full border-4 border-card text-6xl shadow-xl" />
+            <div className="z-10 -mx-4 text-4xl">💘</div>
+            <Avatar profile={PROFILES[PROFILES.length - 1]!} className="h-32 w-32 rotate-6 rounded-full border-4 border-card text-6xl shadow-xl" />
+          </div>
           <p className="text-muted-foreground">Ty a {MY_NAME} jste se navzájem líbili 💞</p>
           <BigButton onClick={() => setStep("about")}>Zobrazit profil</BigButton>
         </Center>
@@ -109,14 +125,34 @@ function Index() {
               <li key={t} className="rounded-2xl bg-card p-4 shadow-sm">💗 {t}</li>
             ))}
           </ul>
-          <BigButton onClick={() => setStep("question")}>A teď ta důležitá otázka…</BigButton>
+          <BigButton onClick={() => setStep("thanks")}>A teď ta důležitá otázka…</BigButton>
+        </Center>
+      )}
+
+      {step === "thanks" && (
+        <Center>
+          <div className="animate-floaty text-6xl">🥰</div>
+          {THANKS.map((t, i) => (
+            <p key={t} className="animate-pop text-lg" style={{ animationDelay: `${i * 0.6}s` }}>{t}</p>
+          ))}
+          <BigButton onClick={() => setStep("letter")}>Otevřít dopis 💌</BigButton>
+        </Center>
+      )}
+
+      {step === "letter" && (
+        <Center>
+          <p className="text-muted-foreground">Klepni na obálku</p>
+          <button aria-label="Otevřít dopis" onClick={() => setStep("question")} className="animate-floaty text-[9rem] leading-none transition active:scale-90">💌</button>
         </Center>
       )}
 
       {step === "question" && (
         <Center>
-          <div className="animate-floaty text-7xl">💌</div>
-          <h1 className="animate-pop font-display text-4xl">Budeš můj kluk?</h1>
+          <div className="animate-pop w-full rounded-3xl bg-card p-8 shadow-xl">
+            <p className="text-muted-foreground">Milý můj,</p>
+            <h1 className="mt-4 font-display text-4xl">Budeš můj kluk?</h1>
+            <p className="mt-4 text-right font-display italic text-primary">— {MY_NAME} 💖</p>
+          </div>
           <div className="flex w-full gap-3">
             <button onClick={celebrate} className="flex-1 rounded-full bg-love py-4 text-lg font-bold text-primary-foreground shadow-lg transition active:scale-95">Ano 💚</button>
             <button onClick={() => setStep("sure")} className="flex-1 rounded-full bg-muted py-4 text-lg font-bold text-muted-foreground transition active:scale-95">Ne</button>
