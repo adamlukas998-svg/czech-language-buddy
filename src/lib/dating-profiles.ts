@@ -6,6 +6,8 @@ import tomasPhoto from "@/assets/tomas.jpeg.asset.json";
 import filipPhoto from "@/assets/filip.jpeg.asset.json";
 import davidPhoto from "@/assets/david.jpeg.asset.json";
 import vojtaPhoto from "@/assets/vojta.jpeg.asset.json";
+import adamSuitPhoto from "@/assets/adam-suit.jpeg.asset.json";
+import boyfriendSeaPhoto from "@/assets/boyfriend-sea.png.asset.json";
 
 export type Profile = { name: string; age: number; bio: string; photo: string; emoji: string; me?: boolean };
 
@@ -18,6 +20,10 @@ export const MY_PROFILE: Profile = {
   emoji: "💖",
   me: true,
 };
+
+// Fotky na obrazovce "It's a Match!": moje v obleku, jeho u moře.
+export const MY_MATCH_PHOTO = adamSuitPhoto.url;
+export const HIS_MATCH_PHOTO = boyfriendSeaPhoto.url;
 
 export const ABOUT_ME = [
   "Jsem Adam, je mi 19 a pocházím z Uherského Brodu.",

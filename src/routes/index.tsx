@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import confetti from "canvas-confetti";
-import { ABOUT_ME, MY_NAME, MY_PROFILE, PROFILES, type Profile } from "@/lib/dating-profiles";
+import { ABOUT_ME, HIS_MATCH_PHOTO, MY_MATCH_PHOTO, MY_NAME, MY_PROFILE, PROFILES, type Profile } from "@/lib/dating-profiles";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -17,7 +17,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const HIS_PHOTO = ""; // sem přijde jeho fotka
 const THANKS = [
   "Než se tě na něco zeptám, chci ti poděkovat.",
   "Děkuju, že mě umíš rozesmát, i když mám blbý den. Že mě posloucháš, že jsi trpělivý a že se s tebou cítím jako doma.",
@@ -92,9 +91,9 @@ function Index() {
         <Center>
           <h1 className="animate-pop font-display text-5xl italic text-primary">It's a Match!</h1>
           <div className="animate-pop flex items-center">
-            <Avatar profile={{ name: "Ty", age: 0, bio: "", photo: HIS_PHOTO, emoji: "😎" }} className="h-32 w-32 -rotate-6 rounded-full border-4 border-card text-6xl shadow-xl" />
+            <Avatar profile={{ name: "Ty", age: 0, bio: "", photo: HIS_MATCH_PHOTO, emoji: "😎" }} className="h-32 w-32 -rotate-6 rounded-full border-4 border-card text-6xl shadow-xl" />
             <div className="z-10 -mx-4 text-4xl">💘</div>
-            <Avatar profile={MY_PROFILE} className="h-32 w-32 rotate-6 rounded-full border-4 border-card text-6xl shadow-xl" />
+            <Avatar profile={{ name: MY_NAME, age: MY_PROFILE.age, bio: "", photo: MY_MATCH_PHOTO, emoji: MY_PROFILE.emoji }} className="h-32 w-32 rotate-6 rounded-full border-4 border-card text-6xl shadow-xl" />
           </div>
           <p className="text-muted-foreground">Ty a {MY_NAME} jste se navzájem líbili 💞</p>
           <BigButton onClick={() => setStep("about")}>Zobrazit profil</BigButton>

@@ -3,4 +3,4 @@
 - [x] Assign the gym photo and distribute the remaining photos among seven other profiles.
 - [x] Add Adam's striped-sweater photo, personal details, and masculine wording.
 - [x] Verify photos and the full swipe-to-letter flow on mobile and desktop.
-- [x] Confirm Adam is 19 in his profile and personal introduction.
+- [x] Confirm Adam is 19 in his profile and personal introduction.- [x] Put my suit photo and his sea photo on the match screen.

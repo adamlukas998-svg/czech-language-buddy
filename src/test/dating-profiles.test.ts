@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { MY_PROFILE, PROFILES } from "@/lib/dating-profiles";
+import { HIS_MATCH_PHOTO, MY_MATCH_PHOTO, MY_PROFILE, PROFILES } from "@/lib/dating-profiles";
 import gymPhoto from "@/assets/krystof-gym.jpeg.asset.json";
 import adamPhoto from "@/assets/adam.jpeg.asset.json";
+import adamSuitPhoto from "@/assets/adam-suit.jpeg.asset.json";
+import boyfriendSeaPhoto from "@/assets/boyfriend-sea.png.asset.json";
 
 describe("Dating profiles", () => {
   it("assigns the gym photo to Kryštof", () => {
@@ -14,6 +16,11 @@ describe("Dating profiles", () => {
     expect(MY_PROFILE.photo).toBe(adamPhoto.url);
     expect(PROFILES.at(-1)).toBe(MY_PROFILE);
     expect(PROFILES.filter((profile) => profile.me)).toHaveLength(1);
+  });
+
+  it("shows my suit photo on the right and his sea photo on the left of the match screen", () => {
+    expect(MY_MATCH_PHOTO).toBe(adamSuitPhoto.url);
+    expect(HIS_MATCH_PHOTO).toBe(boyfriendSeaPhoto.url);
   });
 
   it("uses all seven other photos for distinct profiles around age 20", () => {
