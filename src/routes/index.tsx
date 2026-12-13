@@ -65,7 +65,7 @@ function Index() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background px-5 py-8">
+    <main className="flex min-h-screen flex-col items-center overflow-y-auto bg-background px-5 py-8">
       {step === "intro" && (
         <Center>
           <div className="animate-floaty text-7xl">🔥</div>
@@ -76,7 +76,7 @@ function Index() {
       )}
 
       {step === "swipe" && (
-        <div className="flex w-full max-w-sm flex-col items-center gap-5">
+        <div className="my-auto flex w-full max-w-sm flex-col items-center gap-5">
           <div className="font-display text-2xl text-primary">tindr 🔥</div>
           <div className="relative h-[520px] w-full">
             {PROFILES.slice(idx, idx + 2).reverse().map((p, i, arr) => (
@@ -102,7 +102,7 @@ function Index() {
 
       {step === "about" && (
         <Center>
-          <Avatar profile={MY_PROFILE} className="h-56 w-full max-w-sm rounded-3xl" />
+          <Avatar profile={MY_PROFILE} className="h-72 w-full max-w-sm rounded-3xl" />
           <h1 className="font-display text-3xl">Něco málo o mně</h1>
           <ul className="space-y-3 text-left">
             {ABOUT_ME.map((t) => (
@@ -170,7 +170,7 @@ function Index() {
 }
 
 function Center({ children }: { children: React.ReactNode }) {
-  return <div className="flex w-full max-w-sm flex-col items-center gap-6 text-center">{children}</div>;
+  return <div className="my-auto flex w-full max-w-sm flex-col items-center gap-6 text-center">{children}</div>;
 }
 
 function BigButton({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
@@ -183,7 +183,13 @@ function BigButton({ children, onClick }: { children: React.ReactNode; onClick: 
 
 function Avatar({ profile, className = "" }: { profile: Profile; className?: string }) {
   return profile.photo ? (
-    <img src={profile.photo} alt={profile.name} className={`object-cover ${className}`} draggable={false} />
+    <img
+      src={profile.photo}
+      alt={profile.name}
+      className={`object-cover ${className}`}
+      style={profile.objectPosition ? { objectPosition: profile.objectPosition } : undefined}
+      draggable={false}
+    />
   ) : (
     <div className={`bg-love-gradient flex items-center justify-center text-8xl ${className}`}>{profile.emoji}</div>
   );
