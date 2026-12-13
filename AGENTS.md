@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep dating profile data in `src/lib/dating-profiles.ts` and use CDN asset pointers so photo assignments can be tested independently of the screen flow.

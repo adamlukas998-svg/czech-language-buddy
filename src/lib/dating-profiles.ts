@@ -1,0 +1,38 @@
+import adamPhoto from "@/assets/adam.jpeg.asset.json";
+import krystofPhoto from "@/assets/krystof-gym.jpeg.asset.json";
+import matyasPhoto from "@/assets/matyas.jpeg.asset.json";
+import dominikPhoto from "@/assets/dominik.jpeg.asset.json";
+import tomasPhoto from "@/assets/tomas.jpeg.asset.json";
+import filipPhoto from "@/assets/filip.jpeg.asset.json";
+import davidPhoto from "@/assets/david.jpeg.asset.json";
+import vojtaPhoto from "@/assets/vojta.jpeg.asset.json";
+
+export type Profile = { name: string; age: number; bio: string; photo: string; emoji: string; me?: boolean };
+
+export const MY_NAME = "Adam";
+export const MY_PROFILE: Profile = {
+  name: MY_NAME,
+  age: 19,
+  bio: "Z Uherského Brodu. Hraju na kytaru, doma mám maltézačku Miu a hledám někoho na celý život. 💖",
+  photo: adamPhoto.url,
+  emoji: "💖",
+  me: true,
+};
+
+export const ABOUT_ME = [
+  "Jsem Adam, je mi 19 a pocházím z Uherského Brodu.",
+  "Doma mám maltézačku Miu. Je malá, ale v mém srdci má velké místo. 🐶",
+  "Hraju na kytaru. Třeba ti jednou zahraju něco jen pro tebe. 🎸",
+  "Hledám někoho, s kým můžu strávit zbytek života. A přál bych si, abys to byl ty. 💖",
+];
+
+export const PROFILES: Profile[] = [
+  { name: "Kryštof", age: 21, bio: "Posilovna 6× týdně. Proteinový shake je moje láska.", photo: krystofPhoto.url, emoji: "💪" },
+  { name: "Matyáš", age: 20, bio: "Sbírám kryptoměny a sny. Hlavně sny.", photo: matyasPhoto.url, emoji: "🪙" },
+  { name: "Dominik", age: 22, bio: "Kafe, tenisky a procházky po městě. Na zprávy odpovídám za 3–5 pracovních dní.", photo: dominikPhoto.url, emoji: "☕" },
+  { name: "Tomáš", age: 20, bio: "Mám rád výlety. Hlavně ty z gauče do ledničky.", photo: tomasPhoto.url, emoji: "🧭" },
+  { name: "Filip", age: 21, bio: "Ještě jeden díl a jdu spát. Říkám to už od půlnoci.", photo: filipPhoto.url, emoji: "🍿" },
+  { name: "David", age: 20, bio: "V mobilu mám víc selfie než volného místa.", photo: davidPhoto.url, emoji: "📸" },
+  { name: "Vojta", age: 22, bio: "Hledám někoho, kdo mi nebude krást hranolky. Takže asi nikoho.", photo: vojtaPhoto.url, emoji: "🍟" },
+  MY_PROFILE,
+];

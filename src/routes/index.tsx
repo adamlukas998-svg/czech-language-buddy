@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import confetti from "canvas-confetti";
+import { ABOUT_ME, MY_NAME, MY_PROFILE, PROFILES, type Profile } from "@/lib/dating-profiles";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,28 +17,12 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// ===== Nastavení – sem doplníme fotky a texty =====
-const MY_NAME = "Ona";
-const MY_PHOTO = ""; // sem přijde tvoje fotka
 const HIS_PHOTO = ""; // sem přijde jeho fotka
 const THANKS = [
   "Než se tě na něco zeptám, chci ti poděkovat.",
   "Děkuju, že mě umíš rozesmát, i když mám blbý den. Že mě posloucháš, že jsi trpělivý a že se s tebou cítím jako doma.",
   "Každá chvíle s tebou je moje nejoblíbenější. 💕",
-  "A tak jsem ti napsala dopis…",
-];
-const ABOUT_ME = [
-  "Miluju dlouhé procházky, dobré jídlo a smát se, až mě bolí břicho.",
-  "Ráno bez kafe nefunguju, večer bez tebe taky ne. 🙈",
-  "Hledám někoho, s kým bude každý obyčejný den trochu kouzelný.",
-];
-
-type Profile = { name: string; age: number; bio: string; photo: string; emoji: string; me?: boolean };
-const PROFILES: Profile[] = [
-  { name: "Kryštof", age: 21, bio: "Posilovna 6× týdně. Proteinový shake je moje láska.", photo: "", emoji: "💪" },
-  { name: "Matyáš", age: 20, bio: "Sbírám kryptoměny a sny. Hlavně sny.", photo: "", emoji: "🪙" },
-  { name: "Dominik", age: 22, bio: "Hraju na kytaru Wonderwall. Jenom Wonderwall.", photo: "", emoji: "🎸" },
-  { name: MY_NAME, age: 0, bio: "Psst… tohle je ta pravá. 😉", photo: MY_PHOTO, emoji: "💖", me: true },
+  "A tak jsem ti napsal dopis…",
 ];
 
 type Step = "intro" | "swipe" | "match" | "about" | "thanks" | "letter" | "question" | "sure" | "yes";
@@ -60,7 +45,7 @@ function Index() {
     }
     if (dir === "right") {
       const lines = ["Opravdu? 🤨 Tohle není ten pravý profil…", "Ehm… zkus to znovu 😤", "Tenhle ne! Hledej dál 😏"];
-      setHint(lines[idx % lines.length]!);
+      setHint(lines[idx % lines.length] ?? "Tenhle ne! Hledej dál 😏");
       return false;
     }
     setHint("");
@@ -109,7 +94,7 @@ function Index() {
           <div className="animate-pop flex items-center">
             <Avatar profile={{ name: "Ty", age: 0, bio: "", photo: HIS_PHOTO, emoji: "😎" }} className="h-32 w-32 -rotate-6 rounded-full border-4 border-card text-6xl shadow-xl" />
             <div className="z-10 -mx-4 text-4xl">💘</div>
-            <Avatar profile={PROFILES[PROFILES.length - 1]!} className="h-32 w-32 rotate-6 rounded-full border-4 border-card text-6xl shadow-xl" />
+            <Avatar profile={MY_PROFILE} className="h-32 w-32 rotate-6 rounded-full border-4 border-card text-6xl shadow-xl" />
           </div>
           <p className="text-muted-foreground">Ty a {MY_NAME} jste se navzájem líbili 💞</p>
           <BigButton onClick={() => setStep("about")}>Zobrazit profil</BigButton>
@@ -118,7 +103,7 @@ function Index() {
 
       {step === "about" && (
         <Center>
-          <Avatar profile={PROFILES[PROFILES.length - 1]!} className="h-56 w-full max-w-sm rounded-3xl" />
+          <Avatar profile={MY_PROFILE} className="h-56 w-full max-w-sm rounded-3xl" />
           <h1 className="font-display text-3xl">Něco málo o mně</h1>
           <ul className="space-y-3 text-left">
             {ABOUT_ME.map((t) => (
