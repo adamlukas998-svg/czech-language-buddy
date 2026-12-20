@@ -7,9 +7,9 @@ export const DEAR = [
 ];
 
 export const PROMISE_BROKEN = [
-  "Vím, že jsme si slíbili, že na datovací aplikace už nikdy nepůjdeme…",
-  "Ale ty to dneska porušíš. 😏",
-  "A naposled si zaswipuješ.",
+  "We made promise, I KNOW,\u00a0\nže na\u00a0\ndating apps už nikdy nepůjdeme…",
+  "Ale ty to dneska porušíš. 🤨",
+  "A naposled si zaswajpuješ...",
 ];
 
 export const THANKS = [

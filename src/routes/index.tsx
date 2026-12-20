@@ -83,7 +83,7 @@ function Index() {
           {PROMISE_BROKEN.map((t, i) => (
             <p key={t} className={`animate-pop ${i === 0 ? "text-lg" : "font-display text-2xl"}`} style={{ animationDelay: `${i * 0.9}s` }}>{t}</p>
           ))}
-          <BigButton onClick={() => setStep("intro")}>Tak dobře… 😏</BigButton>
+          <BigButton onClick={() => setStep("intro")}>Sure....</BigButton>
         </Center>
       )}
 
