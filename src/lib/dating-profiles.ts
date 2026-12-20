@@ -40,7 +40,7 @@ export const PROFILES: Profile[] = [
   { name: "Dominik", age: 22, bio: "Kafe, tenisky a procházky po městě. Na zprávy odepisuju po 3-5 dnech, nemám moc čas..", photo: dominikPhoto.url, emoji: "☕" },
   { name: "Tomáš", age: 20, bio: "Mám rád výlety. Hlavně ty z gauče do ledničky.", photo: tomasPhoto.url, emoji: "🧭" },
   { name: "Filip", age: 21, bio: "Ještě jeden díl a jdu spát. Říkám to už od půlnoci.", photo: filipPhoto.url, emoji: "🍿" },
-  { name: "David", age: 20, bio: "V mobilu mám víc selfie než volného místa.", photo: davidPhoto.url, emoji: "📸" },
+  { name: "David", age: 20, bio: "V mobilu mám víc selfíček, než volného místa.", photo: davidPhoto.url, emoji: "📸" },
   { name: "Vojta", age: 22, bio: "Hledám někoho, kdo mi nebude krást hranolky. Takže asi nikoho.", photo: vojtaPhoto.url, emoji: "🍟" },
   MY_PROFILE,
 ];
