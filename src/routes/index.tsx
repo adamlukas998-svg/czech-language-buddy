@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
+import {
+  ASK_LINES, DEAR, ENVELOPE_HINTS, FUTURE_PROMISES, HIS_NICKNAME, PROMISE_BROKEN, QUESTION, QUESTION_GREETING, THANKS,
+  envelopeOpens, envelopeScale, isScratchedEnough,
+} from "@/lib/story";
 import { ABOUT_ME, HIS_MATCH_PHOTO, MY_MATCH_PHOTO, MY_NAME, MY_PROFILE, PROFILES, type Profile } from "@/lib/dating-profiles";
 
 export const Route = createFileRoute("/")({
@@ -17,17 +21,13 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const THANKS = [
-  "Než se tě na něco zeptám, chci ti poděkovat.",
-  "Děkuju, že mě umíš rozesmát, i když mám blbý den. Že mě posloucháš, že jsi trpělivý a že se s tebou cítím jako doma.",
-  "Každá chvíle s tebou je moje nejoblíbenější. 💕",
-  "A tak jsem ti napsal dopis…",
-];
-
-type Step = "intro" | "swipe" | "match" | "about" | "thanks" | "letter" | "question" | "sure" | "yes";
+type Step = "dear" | "promise" | "intro" | "swipe" | "match" | "about" | "thanks" | "promises" | "ask" | "letter" | "question" | "sure" | "yes";
 
 function Index() {
-  const [step, setStep] = useState<Step>("intro");
+  const [step, setStep] = useState<Step>("dear");
+  const [askShown, setAskShown] = useState(1);
+  const [taps, setTaps] = useState(0);
+  const [revealed, setRevealed] = useState(false);
   const [idx, setIdx] = useState(0);
   const [hint, setHint] = useState("");
 
@@ -66,6 +66,27 @@ function Index() {
 
   return (
     <main className="flex min-h-screen flex-col items-center overflow-y-auto bg-background px-5 py-8">
+      {step === "dear" && (
+        <Center>
+          <div className="animate-floaty text-6xl">💌</div>
+          <h1 className="font-display text-4xl">Milý {HIS_NICKNAME},</h1>
+          {DEAR.map((t, i) => (
+            <p key={t} className="animate-pop text-lg" style={{ animationDelay: `${0.3 + i * 0.6}s` }}>{t}</p>
+          ))}
+          <BigButton onClick={() => setStep("promise")}>Pokračovat</BigButton>
+        </Center>
+      )}
+
+      {step === "promise" && (
+        <Center>
+          <div className="animate-floaty text-6xl">🤫</div>
+          {PROMISE_BROKEN.map((t, i) => (
+            <p key={t} className={`animate-pop ${i === 0 ? "text-lg" : "font-display text-2xl"}`} style={{ animationDelay: `${i * 0.9}s` }}>{t}</p>
+          ))}
+          <BigButton onClick={() => setStep("intro")}>Tak dobře… 😏</BigButton>
+        </Center>
+      )}
+
       {step === "intro" && (
         <Center>
           <div className="animate-floaty text-7xl">🔥</div>
@@ -109,7 +130,7 @@ function Index() {
               <li key={t} className="rounded-2xl bg-card p-4 shadow-sm">💗 {t}</li>
             ))}
           </ul>
-          <BigButton onClick={() => setStep("thanks")}>A teď ta důležitá otázka…</BigButton>
+          <BigButton onClick={() => setStep("thanks")}>Ještě ti chci něco říct…</BigButton>
         </Center>
       )}
 
@@ -117,30 +138,77 @@ function Index() {
         <Center>
           <div className="animate-floaty text-6xl">🥰</div>
           {THANKS.map((t, i) => (
-            <p key={t} className="animate-pop text-lg" style={{ animationDelay: `${i * 0.6}s` }}>{t}</p>
+            <p key={t} className={`animate-pop ${i === 0 ? "font-display text-2xl" : "text-lg"}`} style={{ animationDelay: `${i * 0.6}s` }}>{t}</p>
           ))}
-          <BigButton onClick={() => setStep("letter")}>Otevřít dopis 💌</BigButton>
+          <BigButton onClick={() => setStep("promises")}>Dál 💕</BigButton>
+        </Center>
+      )}
+
+      {step === "promises" && (
+        <Center>
+          <div className="animate-floaty text-6xl">🤞</div>
+          <h1 className="font-display text-3xl">A slibuju ti…</h1>
+          <ul className="w-full space-y-3 text-left">
+            {FUTURE_PROMISES.map((t, i) => (
+              <li key={t} className="animate-pop rounded-2xl bg-card p-4 shadow-sm" style={{ animationDelay: `${i * 0.5}s` }}>💗 …{t}</li>
+            ))}
+          </ul>
+          <BigButton onClick={() => setStep("ask")}>A teď…</BigButton>
+        </Center>
+      )}
+
+      {step === "ask" && (
+        <Center>
+          <div className="animate-floaty text-6xl">🙈</div>
+          <div className="flex min-h-56 flex-col items-center justify-center gap-5">
+            {ASK_LINES.slice(0, askShown).map((t, i) => (
+              <p key={t} className={`animate-pop ${i === 0 ? "font-display text-3xl" : "text-lg"}`}>{t}</p>
+            ))}
+          </div>
+          <BigButton onClick={() => (askShown < ASK_LINES.length ? setAskShown((n) => n + 1) : setStep("letter"))}>
+            {askShown < ASK_LINES.length ? "Dál…" : "Ukaž mi ten dopis"}
+          </BigButton>
         </Center>
       )}
 
       {step === "letter" && (
         <Center>
-          <p className="text-muted-foreground">Klepni na obálku</p>
-          <button aria-label="Otevřít dopis" onClick={() => setStep("question")} className="animate-floaty text-[9rem] leading-none transition active:scale-90">💌</button>
+          <p className="h-6 font-medium text-primary">{ENVELOPE_HINTS[taps] ?? ""}</p>
+          <div className="flex h-80 w-full items-center justify-center">
+            <button
+              aria-label="Otevřít dopis"
+              onClick={() => {
+                const next = taps + 1;
+                if (envelopeOpens(next)) setStep("question");
+                else setTaps(next);
+              }}
+              className="text-[8rem] leading-none transition-transform duration-300 ease-out active:brightness-95"
+              style={{ transform: `scale(${envelopeScale(taps)}) rotate(${taps % 2 === 0 ? -4 : 4}deg)` }}
+            >
+              💌
+            </button>
+          </div>
         </Center>
       )}
 
       {step === "question" && (
         <Center>
-          <div className="animate-pop w-full rounded-3xl bg-card p-8 shadow-xl">
-            <p className="text-muted-foreground">Milý můj,</p>
-            <h1 className="mt-4 font-display text-4xl">Budeš můj kluk?</h1>
-            <p className="mt-4 text-right font-display italic text-primary">— {MY_NAME} 💖</p>
-          </div>
-          <div className="flex w-full gap-3">
-            <button onClick={celebrate} className="flex-1 rounded-full bg-love py-4 text-lg font-bold text-primary-foreground shadow-lg transition active:scale-95">Ano 💚</button>
-            <button onClick={() => setStep("sure")} className="flex-1 rounded-full bg-muted py-4 text-lg font-bold text-muted-foreground transition active:scale-95">Ne</button>
-          </div>
+          <p className="h-6 text-muted-foreground">{revealed ? "" : "Setři papír prstem ✨"}</p>
+          <ScratchPaper revealed={revealed} onReveal={() => setRevealed(true)}>
+            <div className="w-full rounded-3xl bg-card p-8 shadow-xl">
+              <p className="text-muted-foreground">{QUESTION_GREETING}</p>
+              <h1 className="mt-4 font-display text-4xl">{QUESTION}</h1>
+              <p className="mt-4 text-right font-display italic text-primary">— {MY_NAME} 💖</p>
+            </div>
+          </ScratchPaper>
+          {revealed ? (
+            <div className="animate-pop flex w-full gap-3">
+              <button onClick={celebrate} className="flex-1 rounded-full bg-love py-4 text-lg font-bold text-primary-foreground shadow-lg transition active:scale-95">Ano 💚</button>
+              <button onClick={() => setStep("sure")} className="flex-1 rounded-full bg-muted py-4 text-lg font-bold text-muted-foreground transition active:scale-95">Ne</button>
+            </div>
+          ) : (
+            <button onClick={() => setRevealed(true)} className="h-[60px] text-sm text-muted-foreground underline">Nejde to setřít? Klepni sem</button>
+          )}
         </Center>
       )}
 
@@ -166,6 +234,91 @@ function Index() {
         </Center>
       )}
     </main>
+  );
+}
+
+function ScratchPaper({ revealed, onReveal, children }: { revealed: boolean; onReveal: () => void; children: React.ReactNode }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const last = useRef<{ x: number; y: number } | null>(null);
+  const moves = useRef(0);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.offsetWidth;
+    const h = canvas.offsetHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.scale(dpr, dpr);
+    const css = getComputedStyle(document.documentElement);
+    const fill = ctx.createLinearGradient(0, 0, w, h);
+    fill.addColorStop(0, css.getPropertyValue("--primary").trim());
+    fill.addColorStop(1, css.getPropertyValue("--accent").trim());
+    ctx.fillStyle = fill;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = css.getPropertyValue("--primary-foreground").trim();
+    ctx.font = "600 20px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("✨ Setři mě ✨", w / 2, h / 2);
+  }, []);
+
+  const check = () => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let cleared = 0;
+    let total = 0;
+    for (let i = 3; i < data.length; i += 64) {
+      total++;
+      if (data[i] === 0) cleared++;
+    }
+    if (total > 0 && isScratchedEnough(cleared / total)) onReveal();
+  };
+
+  const scratch = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const ctx = ref.current?.getContext("2d");
+    if (!ctx || !last.current) return;
+    const point = { x: e.nativeEvent.offsetX, y: e.nativeEvent.offsetY };
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 46;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(last.current.x, last.current.y);
+    ctx.lineTo(point.x, point.y);
+    ctx.stroke();
+    last.current = point;
+    if (++moves.current % 12 === 0) check();
+  };
+
+  const stop = () => {
+    if (!last.current) return;
+    last.current = null;
+    check();
+  };
+
+  return (
+    <div className="relative w-full">
+      {children}
+      <canvas
+        ref={ref}
+        aria-hidden="true"
+        data-testid="scratch"
+        className={`absolute inset-0 h-full w-full touch-none rounded-3xl transition-opacity duration-500 ${revealed ? "pointer-events-none opacity-0" : "cursor-pointer"}`}
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          last.current = { x: e.nativeEvent.offsetX, y: e.nativeEvent.offsetY };
+          scratch(e);
+        }}
+        onPointerMove={scratch}
+        onPointerUp={stop}
+        onPointerCancel={stop}
+      />
+    </div>
   );
 }
 

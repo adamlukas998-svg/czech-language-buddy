@@ -1,0 +1,47 @@
+// Texty příběhu a pravidla pro obálku a stírací papír.
+export const HIS_NICKNAME = "Vencíku";
+
+export const DEAR = [
+  "moc ti děkuju za každý den, který s tebou můžu být. Za to, jak se s tebou směju, a za to, že jsi prostě ty.",
+  "Něco jsem pro tebe připravil. 💕",
+];
+
+export const PROMISE_BROKEN = [
+  "Vím, že jsme si slíbili, že na datovací aplikace už nikdy nepůjdeme…",
+  "Ale ty to dneska porušíš. 😏",
+  "A naposled si zaswipuješ.",
+];
+
+export const THANKS = [
+  `${HIS_NICKNAME}, ještě jednou ti děkuju.`,
+  "Že mě umíš rozesmát, i když mám blbý den. Že mě posloucháš, že jsi trpělivý a že se s tebou cítím jako doma.",
+  "Každá chvíle s tebou je moje nejoblíbenější. 💕",
+];
+
+export const FUTURE_PROMISES = [
+  "že tě budu rozesmívat, i když se ti nebude chtít.",
+  "že ti zahraju na kytaru, kdykoliv si řekneš.",
+  "že ti nechám poslední hranolku. (Většinou.)",
+  "že tu pro tebe budu, ať se děje cokoliv.",
+];
+
+// Řádky se objevují postupně, po každém klepnutí jeden další.
+export const ASK_LINES = [
+  "Chtěl bych se tě zeptat na jednu otázku.",
+  "Je docela důležitá… 🙈",
+  "Dlouho jsem přemýšlel, jak ti ji položit.",
+  "Tak jsem ti ji napsal do dopisu. 💌",
+];
+
+export const QUESTION_GREETING = `Milý ${HIS_NICKNAME},`;
+export const QUESTION = "budeš můj boyfriend?";
+
+// Na obálku se musí klepnout několikrát; s každým klepnutím se zvětší a otevře se až po posledním.
+export const ENVELOPE_TAPS = 5;
+export const ENVELOPE_HINTS = ["Klepni na obálku", "Ještě jednou…", "A znovu!", "Už skoro…", "Poslední klepnutí! 💗"];
+export const envelopeScale = (taps: number) => 1 + Math.min(taps, ENVELOPE_TAPS - 1) * 0.25;
+export const envelopeOpens = (taps: number) => taps >= ENVELOPE_TAPS;
+
+// Otázka se odhalí, až je setřená aspoň polovina papíru.
+export const SCRATCH_REVEAL_RATIO = 0.5;
+export const isScratchedEnough = (clearedRatio: number) => clearedRatio >= SCRATCH_REVEAL_RATIO;

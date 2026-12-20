@@ -18,8 +18,9 @@ describe("Dating profiles", () => {
     expect(PROFILES.filter((profile) => profile.me)).toHaveLength(1);
   });
 
-  it("keeps my bio to just my dog Mia and shifts my photo so my face shows", () => {
-    expect(MY_PROFILE.bio).toBe("Doma mám maltézačku Miu. 🐶");
+  it("mentions guitar and a dog in my swipe bio without the breed, and shifts my photo so my face shows", () => {
+    expect(MY_PROFILE.bio).toBe("Hraju na kytaru a doma mám psa. 🎸🐶");
+    expect(MY_PROFILE.bio).not.toMatch(/maltéz/i);
     expect(MY_PROFILE.bio).not.toMatch("celý život");
     expect(MY_PROFILE.objectPosition).toBe("center 0%");
   });

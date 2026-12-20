@@ -15,7 +15,7 @@ export const MY_NAME = "Adam";
 export const MY_PROFILE: Profile = {
   name: MY_NAME,
   age: 19,
-  bio: "Doma mám maltézačku Miu. 🐶",
+  bio: "Hraju na kytaru a doma mám psa. 🎸🐶",
   photo: adamPhoto.url,
   emoji: "💖",
   me: true,
