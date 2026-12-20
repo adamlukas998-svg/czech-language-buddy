@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Step = "dear" | "promise" | "intro" | "swipe" | "match" | "about" | "thanks" | "promises" | "ask" | "letter" | "question" | "sure" | "yes";
+type Step = "dear" | "promise" | "intro" | "swipe" | "match" | "about" | "thanks" | "promises" | "ask" | "letter" | "question" | "sure" | "yes" | "gift";
 
 function Index() {
   const [step, setStep] = useState<Step>("dear");
@@ -231,6 +231,16 @@ function Index() {
           <p className="text-xl">Takže je to oficiální – jsi můj kluk! 💖</p>
           <p className="text-muted-foreground">Už se nemůžu dočkat všech našich dobrodružství.</p>
           <BigButton onClick={celebrate}>Ještě víc konfet 🎉 (Nepřežeň to, zabuguje ti to mobil... vlastní zkušenost)</BigButton>
+          <BigButton onClick={() => setStep("gift")}>Dále</BigButton>
+        </Center>
+      )}
+
+      {step === "gift" && (
+        <Center>
+          <div className="animate-floaty text-7xl">🎁</div>
+          <h1 className="animate-pop font-display text-3xl text-primary">Chci, aby sis tenhle moment zapamatoval.</h1>
+          <p className="animate-pop text-lg">A tak ti dám ještě jeden symbolický dárek, abys na tohle nezapomněl. 🩷</p>
+          <p className="font-display text-xl italic text-primary">— Tvůj Adam</p>
         </Center>
       )}
     </main>
