@@ -29,7 +29,7 @@ export const FUTURE_PROMISES = [
 export const ASK_LINES = [
   "Ale jedna z těch věcí by se mohla splnit už dneska ne? Abychom u něčeho začali...",
   "Je to docela důležitá věc… 🙈",
-  "Dlouho jsem přemýšlel, jak ti ji položit.",
+  "Dlouho jsem přemýšlel, jak to udělat...",
   "Tak jsem ti ji napsal do dopisu. 💌",
 ];
 
