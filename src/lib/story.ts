@@ -7,7 +7,7 @@ export const DEAR = [
 ];
 
 export const PROMISE_BROKEN = [
-  "We made promise, I KNOW,\u00a0\nže na\u00a0\ndating apps už nikdy nepůjdeme…",
+  "We made promise, I KNOW,\u00a0 že na dating apps už nikdy nepůjdeme…",
   "Ale ty to dneska porušíš. 🤨",
   "A naposled si zaswajpuješ...",
 ];
