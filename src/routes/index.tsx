@@ -124,7 +124,7 @@ function Index() {
       {step === "about" && (
         <Center>
           <Avatar profile={MY_PROFILE} className="h-72 w-full max-w-sm rounded-3xl" />
-          <h1 className="font-display text-3xl">Něco málo o mně</h1>
+          <h1 className="font-display text-3xl">Takže...</h1>
           <ul className="space-y-3 text-left">
             {ABOUT_ME.map((t) => (
               <li key={t} className="rounded-2xl bg-card p-4 shadow-sm">💗 {t}</li>

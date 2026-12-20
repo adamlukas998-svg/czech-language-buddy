@@ -28,9 +28,9 @@ export const MY_MATCH_PHOTO = adamSuitPhoto.url;
 export const HIS_MATCH_PHOTO = boyfriendSeaPhoto.url;
 
 export const ABOUT_ME = [
-  "Jsem Adam, je mi 19 a pocházím z Uherského Brodu.",
-  "Doma mám maltézačku Miu. Je malá, ale v mém srdci má velké místo. 🐶",
-  "Hraju na kytaru. Třeba ti jednou zahraju něco jen pro tebe. 🎸",
+  "Jsem Adam, je mi 19 a pocházím z Moravy.",
+  "Doma mám fenku Miu. Je malá, ale v mém srdci má velké místo. 🐶",
+  "Hraju na kytaru. Třeba ti jednou zahraju něco jen pro tebe. (NEUMIM SKLÁDAT PODOTÝKÁM..) 🎸",
   "Hledám někoho, s kým můžu strávit zbytek života. A přál bych si, abys to byl ty. 💖",
 ];
 
