@@ -166,7 +166,7 @@ function Index() {
             ))}
           </div>
           <BigButton onClick={() => (askShown < ASK_LINES.length ? setAskShown((n) => n + 1) : setStep("letter"))}>
-            {askShown < ASK_LINES.length ? "Dál…" : "Ukaž mi ten dopis"}
+            {askShown < ASK_LINES.length ? "Okay..." : "Ukaž mi ten dopis"}
           </BigButton>
         </Center>
       )}
