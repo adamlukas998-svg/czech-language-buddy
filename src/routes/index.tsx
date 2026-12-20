@@ -227,10 +227,10 @@ function Index() {
       {step === "yes" && (
         <Center>
           <div className="animate-floaty text-8xl">🥳</div>
-          <h1 className="animate-pop font-display text-5xl text-primary">JUPÍÍÍ!</h1>
+          <h1 className="animate-pop font-display text-5xl text-primary">AWWW!</h1>
           <p className="text-xl">Takže je to oficiální – jsi můj kluk! 💖</p>
           <p className="text-muted-foreground">Už se nemůžu dočkat všech našich dobrodružství.</p>
-          <BigButton onClick={celebrate}>Ještě víc konfet 🎉</BigButton>
+          <BigButton onClick={celebrate}>Ještě víc konfet 🎉 (Nepřežeň to, zabuguje ti to mobil... vlastní zkušenost)</BigButton>
         </Center>
       )}
     </main>
