@@ -2,8 +2,8 @@
 export const HIS_NICKNAME = "Vencíku";
 
 export const DEAR = [
-  "moc ti děkuju za každý den, který s tebou můžu být. Za to, jak se s tebou směju, a za to, že jsi prostě ty.",
-  "Něco jsem pro tebe připravil. 💕",
+  "jsem vděčný, že jsem tě potkal, a že si takový milý a hezký klučina vybral zrovna mě. Je s tebou sranda a cítím se s tebou jako doma.",
+  "A proto jsem si pro tebe něco připravil. 💕",
 ];
 
 export const PROMISE_BROKEN = [
