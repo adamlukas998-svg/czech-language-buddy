@@ -38,7 +38,7 @@ export const QUESTION = "budeš můj boyfriend?";
 
 // Na obálku se musí klepnout několikrát; s každým klepnutím se zvětší a otevře se až po posledním.
 export const ENVELOPE_TAPS = 5;
-export const ENVELOPE_HINTS = ["Cestoval až z Uherského Brodu, takže je pořádně zabalený, aby se do něho nikdo jiný nedostal...", "Vidíš?", "Ještě..", "Už skoro…", "Poslední klepnutí! 💗"];
+export const ENVELOPE_HINTS = ["Cestoval až z Uherského Brodu, takže je pořádně zabalený, aby se do něho nikdo jiný nedostal...", "Vidíš?", "Ještě..", "Už skoro…", "A teď si ho můžeš otevřít! 🥰"];
 export const envelopeScale = (taps: number) => 1 + Math.min(taps, ENVELOPE_TAPS - 1) * 0.25;
 export const envelopeOpens = (taps: number) => taps >= ENVELOPE_TAPS;
 
