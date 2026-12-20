@@ -30,7 +30,7 @@ export const ASK_LINES = [
   "Ale jedna z těch věcí by se mohla splnit už dneska ne? Abychom u něčeho začali...",
   "Je to docela důležitá věc… 🙈",
   "Dlouho jsem přemýšlel, jak to udělat...",
-  ". 💌",
+  "Poslal jsem ti virtuální dopis. 💌",
 ];
 
 export const QUESTION_GREETING = `Milý ${HIS_NICKNAME},`;
