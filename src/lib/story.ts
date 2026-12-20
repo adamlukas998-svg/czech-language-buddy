@@ -27,7 +27,7 @@ export const FUTURE_PROMISES = [
 
 // Řádky se objevují postupně, po každém klepnutí jeden další.
 export const ASK_LINES = [
-  "Chtěl bych se tě zeptat na jednu otázku.",
+  "Ale jedna z těch věcí by se mohla splnit už dneska ne? Abychom u něčeho začali...",
   "Je docela důležitá… 🙈",
   "Dlouho jsem přemýšlel, jak ti ji položit.",
   "Tak jsem ti ji napsal do dopisu. 💌",
