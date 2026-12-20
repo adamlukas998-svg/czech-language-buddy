@@ -5,7 +5,7 @@ import {
   ASK_LINES, DEAR, ENVELOPE_HINTS, FUTURE_PROMISES, HIS_NICKNAME, PROMISE_BROKEN, QUESTION, QUESTION_GREETING, THANKS,
   envelopeOpens, envelopeScale, isScratchedEnough,
 } from "@/lib/story";
-import { ABOUT_ME, HIS_MATCH_PHOTO, MY_MATCH_PHOTO, MY_NAME, MY_PROFILE, PROFILES, type Profile } from "@/lib/dating-profiles";
+import { ABOUT_ME, HIS_MATCH_PHOTO, MY_ABOUT_PROFILE, MY_MATCH_PHOTO, MY_NAME, MY_PROFILE, PROFILES, SWIPE_RESTART_INDEX, wrongProfileReaction, type Profile } from "@/lib/dating-profiles";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Step = "dear" | "promise" | "intro" | "swipe" | "match" | "about" | "thanks" | "promises" | "ask" | "letter" | "question" | "sure" | "yes" | "gift";
+type Step = "dear" | "promise" | "intro" | "swipe" | "wrong" | "match" | "about" | "thanks" | "promises" | "ask" | "letter" | "question" | "sure" | "yes" | "gift";
 
 function Index() {
   const [step, setStep] = useState<Step>("dear");
@@ -43,9 +43,9 @@ function Index() {
       return true;
     }
     if (dir === "right") {
-      const lines = ["Opravdu? 🤨 Tohle není ten pravý profil…", "Ehm… zkus to znovu 😤", "Tenhle ne! Hledej dál 😏"];
-      setHint(lines[idx % lines.length] ?? "Tenhle ne! Hledej dál 😏");
-      return false;
+      setHint("");
+      setStep("wrong");
+      return true;
     }
     setHint("");
     setIdx((i) => i + 1);
@@ -108,6 +108,15 @@ function Index() {
         </div>
       )}
 
+      {step === "wrong" && (
+        <Center>
+          <div className="text-6xl">🤨</div>
+          <h1 className="font-display text-3xl">{PROFILES[idx]?.name}? Vážně?</h1>
+          <p className="text-lg">{PROFILES[idx] ? wrongProfileReaction(PROFILES[idx]) : ""}</p>
+          <BigButton onClick={() => { setIdx(SWIPE_RESTART_INDEX); setHint(""); setStep("swipe"); }}>Zpět</BigButton>
+        </Center>
+      )}
+
       {step === "match" && (
         <Center>
           <h1 className="animate-pop font-display text-5xl italic text-primary">It's a Match!</h1>
@@ -123,7 +132,7 @@ function Index() {
 
       {step === "about" && (
         <Center>
-          <Avatar profile={MY_PROFILE} className="h-72 w-full max-w-sm rounded-3xl" />
+          <Avatar profile={MY_ABOUT_PROFILE} className="h-72 w-full max-w-sm rounded-3xl" />
           <h1 className="font-display text-3xl">Takže...</h1>
           <ul className="space-y-3 text-left">
             {ABOUT_ME.map((t) => (

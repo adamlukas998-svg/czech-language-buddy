@@ -1,4 +1,5 @@
-import adamPhoto from "@/assets/adam.jpeg.asset.json";
+import adamPhoto from "@/assets/adam-mirror.jpg.asset.json";
+import adamBarcelonaPhoto from "@/assets/adam-barcelona.jpg.asset.json";
 import krystofPhoto from "@/assets/krystof-gym.jpeg.asset.json";
 import matyasPhoto from "@/assets/matyas.jpeg.asset.json";
 import dominikPhoto from "@/assets/dominik.jpeg.asset.json";
@@ -11,6 +12,22 @@ import boyfriendSeaPhoto from "@/assets/boyfriend-sea.png.asset.json";
 
 export type Profile = { name: string; age: number; bio: string; photo: string; emoji: string; me?: boolean; objectPosition?: string };
 
+export const WRONG_PROFILE_REACTIONS: Record<string, string> = {
+  Kryštof: "Posilovna 6× týdně a jeho pravá láska je proteinový shake? Na tebe by zbyl maximálně rest day. 😒",
+  Matyáš: "Sbírá kryptoměny a sny? To zní jako vztah, ve kterém budeš investovat jen ty. 📉🤨",
+  Dominik: "Odepisuje po 3–5 dnech, protože nemá čas? To nechceš kluka, ale zákaznickou podporu. 🙄",
+  Tomáš: "Výlet z gauče do ledničky? S tímhle dobrodruhem bys poznal maximálně kuchyň. 🛋️😏",
+  Filip: "Ještě jeden díl od půlnoci? Rande s tebou by odložil na další sérii. 📺🙄",
+  David: "Víc selfíček než volného místa? Na společnou fotku už nezbude paměť. 🤳🤨",
+  Vojta: "Ani hranolku by ti nedal? Takový vztah by byl bez přílohy i bez budoucnosti. 🍟😤",
+};
+
+export function wrongProfileReaction(profile: Profile): string | null {
+  return profile.me ? null : WRONG_PROFILE_REACTIONS[profile.name] ?? "Tenhle ne! Hledej dál. 🤨";
+}
+
+export const SWIPE_RESTART_INDEX = 0;
+
 export const MY_NAME = "Adam";
 export const MY_PROFILE: Profile = {
   name: "Adam (Petr, Lukáš)",
@@ -19,13 +36,13 @@ export const MY_PROFILE: Profile = {
   photo: adamPhoto.url,
   emoji: "💖",
   me: true,
-  // Fotka je na výšku a hlava je v horní části – bez posunu dolů se obličej ořízne.
-  objectPosition: "center 0%",
+  objectPosition: "center 50%",
 };
 
 // Fotky na obrazovce "It's a Match!": moje v obleku, jeho u moře.
 export const MY_MATCH_PHOTO = adamSuitPhoto.url;
 export const HIS_MATCH_PHOTO = boyfriendSeaPhoto.url;
+export const MY_ABOUT_PROFILE: Profile = { ...MY_PROFILE, photo: adamBarcelonaPhoto.url, objectPosition: "center 45%" };
 
 export const ABOUT_ME = [
   "Jsem Adam, je mi 19 a pocházím z Moravy.",

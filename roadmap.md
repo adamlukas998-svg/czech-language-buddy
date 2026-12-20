@@ -7,3 +7,6 @@
 - [x] Simplify my bio to just my dog Mia and shift my photo down so my face shows.
 
 - [x] Add the "Milý Vencíku" opening, the broken-promise screen, future promises, multi-tap envelope and scratch-off question.
+
+- [x] Přidat rýpnutí podle jednotlivých bií a návrat na první profil.
+- [x] Vyměnit Adamovu swipe fotku za zrcadlovou a fotku u „Takže...“ za Barcelonu; ověřit průchod.
