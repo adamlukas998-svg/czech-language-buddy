@@ -147,13 +147,13 @@ function Index() {
       {step === "promises" && (
         <Center>
           <div className="animate-floaty text-6xl">🤞</div>
-          <h1 className="font-display text-3xl">A slibuju ti…</h1>
+          <h1 className="font-display text-3xl">Doufám a manifestuju..</h1>
           <ul className="w-full space-y-3 text-left">
             {FUTURE_PROMISES.map((t, i) => (
               <li key={t} className="animate-pop rounded-2xl bg-card p-4 shadow-sm" style={{ animationDelay: `${i * 0.5}s` }}>💗 …{t}</li>
             ))}
           </ul>
-          <BigButton onClick={() => setStep("ask")}>A teď…</BigButton>
+          <BigButton onClick={() => setStep("ask")}>{"\n"}</BigButton>
         </Center>
       )}
 

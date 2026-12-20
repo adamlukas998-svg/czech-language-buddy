@@ -19,10 +19,10 @@ export const THANKS = [
 ];
 
 export const FUTURE_PROMISES = [
-  "že tě budu rozesmívat, i když se ti nebude chtít.",
-  "že ti zahraju na kytaru, kdykoliv si řekneš.",
-  "že ti nechám poslední hranolku. (Většinou.)",
-  "že tu pro tebe budu, ať se děje cokoliv.",
+  "že budeme spolu šťastní do konce života!!!",
+  "že se jednou vezmeme a bude to ten nejkrásnější den v životě. 👰‍♂️👰‍♂️💅",
+  "že si pořídíme aspoň jednoho pejska nebo kočičku (prosííím....🙏)",
+  "že spolu už začneme official chodit a budeš můj boyfriend....",
 ];
 
 // Řádky se objevují postupně, po každém klepnutí jeden další.
