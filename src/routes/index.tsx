@@ -91,7 +91,7 @@ function Index() {
         <Center>
           <div className="animate-floaty text-7xl">🔥</div>
           <h1 className="font-display text-4xl">Máš nové profily!</h1>
-          <p className="text-muted-foreground">Swipni doprava, když se ti líbí. Doleva, když ne.</p>
+          <p className="text-muted-foreground">Swipni doprava, když se ti líbí. Doleva, když ne.<br />Dobře si rozmysli, koho kam posuneš...</p>
           <BigButton onClick={() => setStep("swipe")}>Začít swipovat</BigButton>
         </Center>
       )}
