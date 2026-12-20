@@ -98,7 +98,7 @@ function Index() {
 
       {step === "swipe" && (
         <div className="my-auto flex w-full max-w-sm flex-col items-center gap-5">
-          <div className="font-display text-2xl text-primary">tindr 🔥</div>
+          <div className="font-display text-2xl text-primary">&quot;tindr 🔥&quot;</div>
           <div className="relative h-[520px] w-full">
             {PROFILES.slice(idx, idx + 2).reverse().map((p, i, arr) => (
               <SwipeCard key={p.name} profile={p} top={i === arr.length - 1} onSwipe={onSwipe} />
