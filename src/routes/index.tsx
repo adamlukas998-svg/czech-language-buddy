@@ -153,7 +153,7 @@ function Index() {
               <li key={t} className="animate-pop rounded-2xl bg-card p-4 shadow-sm" style={{ animationDelay: `${i * 0.5}s` }}>💗 …{t}</li>
             ))}
           </ul>
-          <BigButton onClick={() => setStep("ask")}>ja taky.....</BigButton>
+          <BigButton onClick={() => setStep("ask")}>Já taky!</BigButton>
         </Center>
       )}
 
