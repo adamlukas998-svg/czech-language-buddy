@@ -13,9 +13,9 @@ export const PROMISE_BROKEN = [
 ];
 
 export const THANKS = [
-  `${HIS_NICKNAME}, ještě jednou ti děkuju.`,
-  "Že mě umíš rozesmát, i když mám blbý den. Že mě posloucháš, že jsi trpělivý a že se s tebou cítím jako doma.",
-  "Každá chvíle s tebou je moje nejoblíbenější. 💕",
+  "Ale, ale... Někdo si tu přece jenom někoho vybral!\u00a0",
+  "(Basically nebylo na výběr, kdyby sis vybral někoho jiného, vyřídil bych si to s tebou...😡, doufám, že to zjišťuješ až teď a nestalo se už tak...🤗)\u00a0",
+  "\n",
 ];
 
 export const FUTURE_PROMISES = [

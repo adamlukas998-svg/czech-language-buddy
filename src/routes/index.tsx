@@ -140,7 +140,7 @@ function Index() {
           {THANKS.map((t, i) => (
             <p key={t} className={`animate-pop ${i === 0 ? "font-display text-2xl" : "text-lg"}`} style={{ animationDelay: `${i * 0.6}s` }}>{t}</p>
           ))}
-          <BigButton onClick={() => setStep("promises")}>Dál 💕</BigButton>
+          <BigButton onClick={() => setStep("promises")}>...</BigButton>
         </Center>
       )}
 
