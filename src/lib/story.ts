@@ -21,7 +21,7 @@ export const THANKS = [
 export const FUTURE_PROMISES = [
   "že budeme spolu šťastní do konce života!!!",
   "že se jednou vezmeme a bude to ten nejkrásnější den v životě. 👰‍♂️👰‍♂️💅",
-  "že si pořídíme aspoň jednoho pejska nebo kočičku (prosííím....🙏)",
+  "že si pořídíme aspoň jednoho pejska nebo kočičku (prosííím....🙏).",
   "že spolu už začneme official chodit a budeš můj boyfriend....",
 ];
 
