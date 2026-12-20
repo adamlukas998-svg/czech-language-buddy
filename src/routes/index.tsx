@@ -193,7 +193,7 @@ function Index() {
 
       {step === "question" && (
         <Center>
-          <p className="h-6 text-muted-foreground">{revealed ? "" : "Setři papír prstem ✨"}</p>
+          <p className="h-6 text-muted-foreground">{revealed ? "" : "Šetřil jsem papírem...✨"}</p>
           <ScratchPaper revealed={revealed} onReveal={() => setRevealed(true)}>
             <div className="w-full rounded-3xl bg-card p-8 shadow-xl">
               <p className="text-muted-foreground">{QUESTION_GREETING}</p>
