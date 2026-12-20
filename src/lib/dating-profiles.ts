@@ -13,7 +13,7 @@ export type Profile = { name: string; age: number; bio: string; photo: string; e
 
 export const MY_NAME = "Adam";
 export const MY_PROFILE: Profile = {
-  name: MY_NAME,
+  name: "Adam (Petr, Lukáš)",
   age: 19,
   bio: "Hraju na kytaru, baví mě chemie a mám psa. 😜",
   photo: adamPhoto.url,
