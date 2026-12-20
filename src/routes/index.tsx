@@ -239,8 +239,8 @@ function Index() {
         <Center>
           <div className="animate-floaty text-7xl">🎁</div>
           <h1 className="animate-pop font-display text-3xl text-primary">Chci, aby sis tenhle moment zapamatoval.</h1>
-          <p className="animate-pop text-lg">A tak ti dám ještě jeden symbolický dárek, abys na tohle nezapomněl. 🩷</p>
-          <p className="font-display text-xl italic text-primary">— Tvůj Adam</p>
+          <p className="animate-pop text-lg">A tak ti dám ještě jeden dárek, který ti bude připomínat. 🩷</p>
+          <p className="font-display text-xl italic text-primary">— Tvůj (teď už oficiální) boyfriend Adam</p>
         </Center>
       )}
     </main>
