@@ -130,7 +130,7 @@ function Index() {
               <li key={t} className="rounded-2xl bg-card p-4 shadow-sm">💗 {t}</li>
             ))}
           </ul>
-          <BigButton onClick={() => setStep("thanks")}>Ještě ti chci něco říct…</BigButton>
+          <BigButton onClick={() => setStep("thanks")}>Jo tohoto twinka beru...</BigButton>
         </Center>
       )}
 
