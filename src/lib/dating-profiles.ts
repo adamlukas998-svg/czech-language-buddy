@@ -1,6 +1,6 @@
 import adamPhoto from "@/assets/adam-mirror.jpg.asset.json";
 import adamBarcelonaPhoto from "@/assets/adam-barcelona.jpg.asset.json";
-import krystofPhoto from "@/assets/krystof-gym.jpeg.asset.json";
+import krystofPhoto from "images.jpeg";
 import matyasPhoto from "@/assets/matyas.jpeg.asset.json";
 import dominikPhoto from "@/assets/dominik.jpeg.asset.json";
 import tomasPhoto from "@/assets/tomas.jpeg.asset.json";
